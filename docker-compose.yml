@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  ipfs-node-1:
+    image: ipfs/kubo:v0.29.0
+    container_name: ipfs-node-1
+    restart: always
+    hostname: node-1
+    environment:
+      NODE_NAME: "node-1"
+      BOOTSTRAP_PEERS: "/dns4/node-2/tcp/4001/p2p/12D3KooWFU4goqVKyhYVCZRkqkddD4CbtnN2r93r6JzHKj3iuX6r,/dns4/node-3/tcp/4001/p2p/12D3KooWGENvSuyVENrUwZudh2eTWz2Ca6g47BrtTkhC8hG6CE1A"
+    volumes:
+      - ./data/ipfs-node-1:/data/ipfs
+      - ./swarm.key:/data/ipfs/swarm.key
+      - ./scripts/bootstrap.sh:/container-bootstrap.sh
+    networks:
+      - ipfsnet
+    entrypoint: ["/bin/sh", "/container-bootstrap.sh"]
+
+  ipfs-node-2:
+    image: ipfs/kubo:v0.29.0
+    container_name: ipfs-node-2
+    restart: always
+    hostname: node-2
+    environment:
+      NODE_NAME: "node-2"
+      BOOTSTRAP_PEERS: "/dns4/node-1/tcp/4001/p2p/12D3KooWEAqEVyD1KCpUA5g64sobt36bSECKmYk6hfTG7xcMQ4dt,/dns4/node-3/tcp/4001/p2p/12D3KooWGENvSuyVENrUwZudh2eTWz2Ca6g47BrtTkhC8hG6CE1A"
+    volumes:
+      - ./data/ipfs-node-2:/data/ipfs
+      - ./swarm.key:/data/ipfs/swarm.key
+      - ./scripts/bootstrap.sh:/container-bootstrap.sh
+    networks:
+      - ipfsnet
+    entrypoint: ["/bin/sh", "/container-bootstrap.sh"]
+
+  ipfs-node-3:
+    image: ipfs/kubo:v0.29.0
+    container_name: ipfs-node-3
+    restart: always
+    hostname: node-3
+    environment:
+      NODE_NAME: "node-3"
+      BOOTSTRAP_PEERS: "/dns4/node-1/tcp/4001/p2p/12D3KooWEAqEVyD1KCpUA5g64sobt36bSECKmYk6hfTG7xcMQ4dt,/dns4/node-2/tcp/4001/p2p/12D3KooWFU4goqVKyhYVCZRkqkddD4CbtnN2r93r6JzHKj3iuX6r"
+    volumes:
+      - ./data/ipfs-node-3:/data/ipfs
+      - ./swarm.key:/data/ipfs/swarm.key
+      - ./scripts/bootstrap.sh:/container-bootstrap.sh
+    networks:
+      - ipfsnet
+    entrypoint: ["/bin/sh", "/container-bootstrap.sh"]
+
+networks:
+  ipfsnet:
+    driver: bridge

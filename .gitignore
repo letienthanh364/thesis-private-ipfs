@@ -1,0 +1,11 @@
+.DS_Store
+
+# Docker Compose volumes and runtime state
+data/
+peers/
+
+# Private swarm secret - never commit real keys
+swarm.key
+
+# Miscellaneous
+*.log
